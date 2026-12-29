@@ -87,6 +87,12 @@ git apply -R Timer.patch &> /dev/null
 rm Timer.patch &> /dev/null
 popd &> /dev/null
 
+# Remove Mu_Tiano_Plus PrePi FwVol Patches
+pushd Common/Mu_Tiano_Plus  &> /dev/null || exit 1
+git apply -R FwVol.patch &> /dev/null
+rm FwVol.patch &> /dev/null
+popd &> /dev/null
+
 # Set Release Type of UEFI
 while true
 do case "${TARGET_BUILD_MODE^^}" in
@@ -102,6 +108,7 @@ python3 "Platforms/${TARGET_DEVICE_VENDOR}/${TARGET_DEVICE}Pkg/DeviceBuild.py" -
 # Copy Mu Patches to the Right Location
 cp Resources/MuPatches/BdsWait.patch Mu_Basecore/ || exit 1
 cp Resources/MuPatches/Timer.patch Silicon/Arm/Mu_Tiano/ || exit 1
+cp Resources/MuPatches/FwVol.patch Common/Mu_Tiano_Plus/ || exit 1
 
 # Apply Mu_Basecore Patches
 pushd Mu_Basecore  &> /dev/null || exit 1
@@ -111,6 +118,11 @@ popd &> /dev/null
 # Apply Mu_Tiano Patches
 pushd Silicon/Arm/Mu_Tiano  &> /dev/null || exit 1
 git apply Timer.patch &> /dev/null
+popd &> /dev/null
+
+# Apply Mu_Tiano_Plus PrePi FwVol Patch
+pushd Common/Mu_Tiano_Plus  &> /dev/null || exit 1
+git apply FwVol.patch &> /dev/null
 popd &> /dev/null
 
 # Start the Real UEFI Build

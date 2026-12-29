@@ -1,0 +1,22 @@
+diff --git a/EmbeddedPkg/Library/PrePiLib/FwVol.c b/EmbeddedPkg/Library/PrePiLib/FwVol.c
+index 5aee497..1c6fe90 100644
+--- a/EmbeddedPkg/Library/PrePiLib/FwVol.c
++++ b/EmbeddedPkg/Library/PrePiLib/FwVol.c
+@@ -396,7 +396,8 @@ FfsProcessSection (
+       if (IS_SECTION2 (Section)) {
+         DstBuffer = (UINT8 *)DstBuffer + EFI_PAGE_SIZE - sizeof (EFI_COMMON_SECTION_HEADER2);
+       } else {
+-        DstBuffer = (UINT8 *)DstBuffer + EFI_PAGE_SIZE - sizeof (EFI_COMMON_SECTION_HEADER);
++        // Align the decompressed FV image data (two 4-byte section headers precede it)
++        DstBuffer = (UINT8 *)DstBuffer + EFI_PAGE_SIZE - 8;
+       }
+ 
+       //
+@@ -827,6 +828,7 @@ FfsProcessFvFile (
+   EFI_PEI_HOB_POINTERS  HobFv2;
+ 
+   FvBuffer = NULL;
++  ZeroMem (&ParentVolumeInfo, sizeof (ParentVolumeInfo));
+ 
+   //
+   // Check if this EFI_FV_FILETYPE_FIRMWARE_VOLUME_IMAGE file has already
