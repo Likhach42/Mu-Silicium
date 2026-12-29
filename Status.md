@@ -4583,6 +4583,24 @@
 <details>
 <summary><b><strong>Xiaomi Devices</strong></b></summary>
 
+## Xiaomi Mi 9T / Redmi K20
+
+**State:** Active <br>
+**Codename:** davinci
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            | SimpleFbDxe       | ✅    |
+| Internal Storage   |                   | ✅    |
+| Side Buttons       |                   | ✅    |
+| USB Host Mode      |                   | ❌    |
+| USB Device Mode    |                   | ✅    |
+| Mass Storage       |                   | ⚠️    |
+| Windows Boot       | Not tested        | ❌    |
+| Linux Boot         | Not tested        | ❌    |
+
 ## Xiaomi Poco X3 NFC
 
 <img align="right" src="Resources/Pictures/Xiaomi-Poco-X3-NFC.png" width="500" alt="Preview">

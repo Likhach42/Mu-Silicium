@@ -1,8 +1,10 @@
 #include <Library/DebugLib.h>
+#include <Library/BaseLib.h>
 #include <Library/UefiBootServicesTableLib.h>
 #include <Library/DeviceBootManagerLib.h>
 #include <Library/RfsProtectionLib.h>
 #include <Protocol/EFIScm.h>
+#include "XnuLoader.h"
 
 STATIC
 VOID
@@ -40,6 +42,9 @@ DeviceBootManagerAfterConsole ()
   gBS->SignalEvent (InitEvent);
   gBS->CloseEvent  (InitEvent);
 
+  // Hand over to the HakiOS XNU loader when the XNUP payload is present (present only in HakiOS images)
+  XnuLoaderMain ();
+
   return NULL;
 }
 
@@ -68,6 +73,8 @@ VOID
 EFIAPI
 DeviceBootManagerUnableToBoot ()
 {
+  // Hand over to the HakiOS XNU loader when the XNUP payload is present
+  XnuLoaderMain ();
   return;
 }
 

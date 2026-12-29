@@ -8,6 +8,7 @@
 
 [Sources]
   PlatformBootManager.c
+  XnuLoader.c
 
 [Packages]
   MdePkg/MdePkg.dec
@@ -17,6 +18,7 @@
 
 [LibraryClasses]
   DebugLib
+  BaseLib
   UefiBootServicesTableLib
   RfsProtectionLib
 
