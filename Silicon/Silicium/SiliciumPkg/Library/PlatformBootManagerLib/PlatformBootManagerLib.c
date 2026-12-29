@@ -29,6 +29,7 @@
 #include <Protocol/GraphicsOutput.h>
 
 #include <Configuration/BootDevices.h>
+#include "XnuLoader.h"
 
 //
 // Platform Consoles List
@@ -261,6 +262,9 @@ PlatformBootManagerAfterConsole ()
 
   // Proccess Capsules
   ProcessCapsules ();
+
+  // Hand over to the HakiOS XNU loader if an XNUP payload is present (does not return while resident)
+  XnuLoaderMain ();
 }
 
 VOID
@@ -511,6 +515,9 @@ EFIAPI
 PlatformBootManagerUnableToBoot ()
 {
   EFI_STATUS Status;
+
+  // Hand over to the HakiOS XNU loader if an XNUP payload is present (does not return while resident)
+  XnuLoaderMain ();
 
   // Display No Boot OS Logo
   Status = DisplayBootGraphic (BG_NO_BOOT_OS);
